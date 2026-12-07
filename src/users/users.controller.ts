@@ -27,16 +27,16 @@ export class UsersController {
 
   @Get(':id')
   findOne(@Param('id') id: string) {
-    return this.usersFindService.findOne(+id);
+    return this.usersFindService.findOne(id);
   }
 
   @Patch(':id')
   update(@Param('id') id: string, @Body() updateUserDto: UpdateUserDto) {
-    return this.usersUpdateService.update(+id, updateUserDto);
+    return this.usersUpdateService.update(id, updateUserDto);
   }
 
   @Delete(':id')
   remove(@Param('id') id: string) {
-    return this.usersDeleteService.remove(+id);
+    return this.usersDeleteService.remove(id);
   }
 }

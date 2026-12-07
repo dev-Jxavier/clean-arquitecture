@@ -11,7 +11,7 @@ export class UsersFindService {
     return this.usersRepository.findAll();
   }
 
-  findOne(id: number) {
-    return this.usersRepository.findById(id.toString());
+  findOne(id: string) {
+    return this.usersRepository.findById(id);
   }
 }

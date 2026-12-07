@@ -7,7 +7,7 @@ export class UsersUpdateService {
     private readonly usersRepository: IUsersRepository
   ) {}
 
-  update(id: number, updateUserDto: any) {
-    return this.usersRepository.update(id.toString(), updateUserDto);
+  update(id: string, updateUserDto: any) {
+    return this.usersRepository.update(id, updateUserDto);
   }
 }

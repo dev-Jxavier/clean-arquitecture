@@ -5,7 +5,7 @@ import { IUsersRepository } from "../repositories/IUsers.repository.js";
 export class UsersDeleteService {
   constructor(private readonly usersRepository: IUsersRepository) { }
 
-  remove(id: number) {
-    return this.usersRepository.delete(id.toString());
+  remove(id: string) {
+    return this.usersRepository.delete(id);
   }
 }

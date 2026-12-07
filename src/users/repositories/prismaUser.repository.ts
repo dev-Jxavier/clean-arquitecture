@@ -1,12 +1,10 @@
-import { CreateUserDto } from "../dto/create-user.dto.js";
-import { UpdateUserDto } from "../dto/update-user.dto.js";
 import { User } from "../entities/user.entity.js";
 import { IUsersRepository } from "./IUsers.repository.js";
 
 export class PrismaUsersRepository implements IUsersRepository {
     constructor() {}
 
-    create(data: CreateUserDto): Promise<string> {
+    create(data: Omit<User, 'id'>): Promise<User> {
         throw new Error("Method not implemented.");
     }
     findAll(): Promise<Omit<User, "password">[]> {
@@ -15,7 +13,7 @@ export class PrismaUsersRepository implements IUsersRepository {
     findById(id: string): Promise<Omit<User, "password"> | null> {
         throw new Error("Method not implemented.");
     }
-    update(id: string, data: UpdateUserDto): Promise<string> {
+    update(id: string, data: Omit<User, 'password' | 'id'>): Promise<void> {
         throw new Error("Method not implemented.");
     }
     delete(id: string): Promise<void> {
