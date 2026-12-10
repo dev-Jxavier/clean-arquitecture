@@ -1,10 +1,10 @@
 import { Injectable } from "@nestjs/common";
-import { IUsersRepository } from "../repositories/IUsers.repository.js";
+import { UsersRepository } from "../repositories/users.repository.js";
 
 @Injectable()
 export class UsersFindService {
   constructor(
-    private readonly usersRepository: IUsersRepository
+    private readonly usersRepository: UsersRepository
   ) {}
 
   findAll() {

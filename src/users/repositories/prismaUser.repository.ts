@@ -1,21 +1,29 @@
 import { User } from "../entities/user.entity.js";
-import { IUsersRepository } from "./IUsers.repository.js";
+import { UsersRepository } from "./users.repository.js";
 
-export class PrismaUsersRepository implements IUsersRepository {
+export class PrismaUsersRepository implements UsersRepository {
     constructor() {}
 
     create(data: Omit<User, 'id'>): Promise<User> {
         throw new Error("Method not implemented.");
     }
+    
     findAll(): Promise<Omit<User, "password">[]> {
         throw new Error("Method not implemented.");
     }
+
     findById(id: string): Promise<Omit<User, "password"> | null> {
         throw new Error("Method not implemented.");
     }
+
+    findByEmail(email: string): Promise<Omit<User, "password"> | null> {
+        throw new Error("Method not implemented.");
+    }
+
     update(id: string, data: Omit<User, 'password' | 'id'>): Promise<void> {
         throw new Error("Method not implemented.");
     }
+
     delete(id: string): Promise<void> {
         throw new Error("Method not implemented.");
     }

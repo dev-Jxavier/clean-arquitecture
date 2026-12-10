@@ -5,9 +5,10 @@ import { UsersUpdateService } from './services/usersUpdate.service.js';
 import { UsersFindService } from './services/usersFind.service.js';
 import { UsersCreateService } from './services/usersCreate.service.js';
 import { PrismaUsersRepositoryModule } from './repositories/prismaUserRepository.module.js';
+import { HashGatewayModule } from '../shared/infra/gateways/hash.module.js';
 
 @Module({
-  imports: [PrismaUsersRepositoryModule],
+  imports: [PrismaUsersRepositoryModule, HashGatewayModule],
   controllers: [UsersController],
   providers: [
     UsersCreateService, 

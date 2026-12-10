@@ -1,10 +1,10 @@
 import { Module } from "@nestjs/common";
 import { PrismaUsersRepository } from "./prismaUser.repository.js";
-import { IUsersRepository } from "./IUsers.repository.js";
+import { UsersRepository } from "./users.repository.js";
 
 @Module({
     imports: [],
-    providers: [{ useClass: PrismaUsersRepository, provide: IUsersRepository }],
-    exports: [IUsersRepository]
+    providers: [{provide: UsersRepository,  useClass: PrismaUsersRepository }],
+    exports: [UsersRepository]
 })
 export class PrismaUsersRepositoryModule { }
