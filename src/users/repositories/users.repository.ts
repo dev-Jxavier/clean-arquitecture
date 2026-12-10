@@ -9,7 +9,7 @@ export abstract class UsersRepository {
 
     abstract findByEmail(email: string): Promise<Omit<User, 'password'> | null>
 
-    abstract update(id: string, data: Omit<User, 'password' | 'id'>): Promise<void> 
+    abstract update(id: string, data: Partial<Omit<User, 'id'>>): Promise<void> 
 
     abstract delete(id: string): Promise<void> 
 }

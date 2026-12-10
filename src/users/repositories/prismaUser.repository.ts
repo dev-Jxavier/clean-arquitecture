@@ -7,7 +7,7 @@ export class PrismaUsersRepository implements UsersRepository {
     create(data: Omit<User, 'id'>): Promise<User> {
         throw new Error("Method not implemented.");
     }
-    
+
     findAll(): Promise<Omit<User, "password">[]> {
         throw new Error("Method not implemented.");
     }
@@ -20,7 +20,7 @@ export class PrismaUsersRepository implements UsersRepository {
         throw new Error("Method not implemented.");
     }
 
-    update(id: string, data: Omit<User, 'password' | 'id'>): Promise<void> {
+    update(id: string, data: Omit<User, 'id'>): Promise<void> {
         throw new Error("Method not implemented.");
     }
 
