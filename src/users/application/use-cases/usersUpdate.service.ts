@@ -1,8 +1,8 @@
 import { Injectable } from "@nestjs/common";
 import { UsersRepository } from "../repositories/users.repository.js";
-import { HashGateway } from "../../shared/application/gateways/hash.gateway.js";
-import { User } from "../entities/user.entity.js";
-import { UserNotFoundError } from "../../shared/application/errors/user-not-found.error.js";
+import { HashGateway } from "../../../shared/application/gateways/hash.gateway.js";
+import { User } from "../../domain/user.entity.js";
+import { UserNotFoundError } from "../errors/user-not-found.error.js";
 
 export type UpdateUserInput = Partial<Omit<User, 'password' | 'id'>>;
 export type UpdateUserOutput = void;

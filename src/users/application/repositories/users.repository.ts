@@ -1,4 +1,4 @@
-import { User } from "../entities/user.entity.js";
+import { User } from "../../domain/user.entity.js";
 
 export abstract class UsersRepository {
     abstract create(data: Omit<User, 'id'>): Promise<User> 

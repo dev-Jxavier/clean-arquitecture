@@ -1,6 +1,6 @@
 import { Injectable } from "@nestjs/common";
 import { UsersRepository } from "../repositories/users.repository.js";
-import { UserNotFoundError } from "../../shared/application/errors/user-not-found.error.js";
+import { UserNotFoundError } from "../errors/user-not-found.error.js";
 
 @Injectable()
 export class UsersDeleteService {

@@ -1,5 +1,5 @@
-import { User } from "../entities/user.entity.js";
-import { UsersRepository } from "./users.repository.js";
+import { User } from "../../domain/user.entity.js";
+import { UsersRepository } from "../../application/repositories/users.repository.js";
 
 export class PrismaUsersRepository implements UsersRepository {
     constructor() {}

@@ -1,10 +1,10 @@
 import { Controller, Get, Post, Body, Patch, Param, Delete } from '@nestjs/common';
 import { CreateUserDto } from './dto/create-user.dto.js';
 import { UpdateUserDto } from './dto/update-user.dto.js';
-import { UsersCreateService } from './services/usersCreate.service.js';
-import { UsersDeleteService } from './services/usersDelete.service.js';
-import { UsersFindService } from './services/usersFind.service.js';
-import { UsersUpdateService } from './services/usersUpdate.service.js';
+import { UsersCreateService } from '../../application/use-cases/usersCreate.service.js';
+import { UsersDeleteService } from '../../application/use-cases/usersDelete.service.js';
+import { UsersFindService } from '../../application/use-cases/usersFind.service.js';
+import { UsersUpdateService } from '../../application/use-cases/usersUpdate.service.js';
 
 @Controller('users')
 export class UsersController {

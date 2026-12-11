@@ -1,6 +1,6 @@
 import { Injectable } from "@nestjs/common";
 import { UsersRepository } from "../repositories/users.repository.js";
-import { User } from "../entities/user.entity.js";
+import { User } from "../../domain/user.entity.js";
 
 export type FindUserOutput = Omit<User, "password">;
 export type FindallUsersOutput = Omit<User, "password">[];

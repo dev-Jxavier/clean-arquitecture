@@ -1,8 +1,8 @@
 import { Injectable } from "@nestjs/common";
 import { UsersRepository } from "../repositories/users.repository.js";
-import { HashGateway } from "../../shared/application/gateways/hash.gateway.js";
-import { EmailAlreadyInUseError } from "../../shared/application/errors/email-already-in-use.error.js";
-import { User } from "../entities/user.entity.js";
+import { HashGateway } from "../../../shared/application/gateways/hash.gateway.js";
+import { EmailAlreadyInUseError } from "../errors/email-already-in-use.error.js";
+import { User } from "../../domain/user.entity.js";
 
 export type CreateUserInput = Omit<User, 'id'>;
 export type CreateUserOutput = Omit<User, 'password'>;

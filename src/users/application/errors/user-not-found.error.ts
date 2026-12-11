@@ -1,4 +1,4 @@
-import { AppError } from "../../errors/app.error.js";
+import { AppError } from "../../../shared/application/errors/app.error.js";
 
 export class UserNotFoundError extends AppError {
   constructor() {
