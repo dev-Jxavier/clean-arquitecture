@@ -2,20 +2,15 @@ import { Injectable } from "@nestjs/common";
 import { UsersRepository } from "../repositories/users.repository.js";
 import { User } from "../../domain/user.entity.js";
 
-export type FindUserOutput = Omit<User, "password">;
-export type FindallUsersOutput = Omit<User, "password">[];
+export type FindAllUsersOutput = Omit<User, "password">[];
 
 @Injectable()
-export class UsersFindService {
+export class FindAllUserUseCase {
   constructor(
     private readonly usersRepository: UsersRepository
-  ) {}
+  ) { }
 
-  findAll(): Promise<FindallUsersOutput> {
+  async execute(): Promise<FindAllUsersOutput> {
     return this.usersRepository.findAll();
-  }
-
-  findOne(id: string): Promise<FindUserOutput | null> {
-    return this.usersRepository.findById(id);
   }
 }

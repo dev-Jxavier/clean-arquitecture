@@ -1,30 +1,26 @@
 import { Injectable } from "@nestjs/common";
-import { UsersRepository } from "../repositories/users.repository.js";
 import { HashGateway } from "../../../shared/application/gateways/hash.gateway.js";
-import { User } from "../../domain/user.entity.js";
 import { UserNotFoundError } from "../errors/user-not-found.error.js";
+import { UsersRepository } from "../repositories/users.repository.js";
 
-export type UpdateUserInput = Partial<Omit<User, 'password' | 'id'>>;
-export type UpdateUserOutput = void;
+export type UpdatePasswordUserInput = {
+  newPassword: string;
+};
 
 @Injectable()
-export class UsersUpdateService {
+export class UpdatePasswordUserUseCase {
   constructor(
     private readonly usersRepository: UsersRepository,
     private readonly hashGateway: HashGateway
   ) { }
 
-  async update(id: string, data: UpdateUserInput): Promise<UpdateUserOutput> {
+  async execute(id: string, { newPassword }: UpdatePasswordUserInput): Promise<void> {
     const user = await this.usersRepository.findById(id);
-
+    
     if (!user) {
-      throw new UserNotFoundError;
+      throw new UserNotFoundError();
     }
 
-    return this.usersRepository.update(id, data);
-  }
-
-  async updatePassword(id: string, newPassword: string): Promise<void> {
     const hashedPassword = await this.hashGateway.hash(newPassword);
     await this.usersRepository.update(id, { password: hashedPassword });
   }

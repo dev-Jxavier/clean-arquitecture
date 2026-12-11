@@ -8,13 +8,13 @@ export type CreateUserInput = Omit<User, 'id'>;
 export type CreateUserOutput = Omit<User, 'password'>;
 
 @Injectable()
-export class UsersCreateService {
+export class CreateUserUseCase {
   constructor(
     private readonly usersRepository: UsersRepository,
     private readonly hashGateway: HashGateway
   ) { }
   
-  async create(data: CreateUserInput): Promise<CreateUserOutput> {
+  async execute(data: CreateUserInput): Promise<CreateUserOutput> {
     const alreadyExists = await this.usersRepository.findByEmail(data.email);
 
     if (alreadyExists) {
