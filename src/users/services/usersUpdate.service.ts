@@ -14,14 +14,14 @@ export class UsersUpdateService {
     private readonly hashGateway: HashGateway
   ) { }
 
-  async update(id: string, updateUserDto: UpdateUserInput): Promise<UpdateUserOutput> {
+  async update(id: string, data: UpdateUserInput): Promise<UpdateUserOutput> {
     const user = await this.usersRepository.findById(id);
 
     if (!user) {
       throw new UserNotFoundError;
     }
 
-    return this.usersRepository.update(id, updateUserDto);
+    return this.usersRepository.update(id, data);
   }
 
   async updatePassword(id: string, newPassword: string): Promise<void> {

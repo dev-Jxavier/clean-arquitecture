@@ -14,17 +14,17 @@ export class UsersCreateService {
     private readonly hashGateway: HashGateway
   ) { }
   
-  async create(createUserDto: CreateUserInput): Promise<CreateUserOutput> {
-    const alreadyExists = await this.usersRepository.findByEmail(createUserDto.email);
+  async create(data: CreateUserInput): Promise<CreateUserOutput> {
+    const alreadyExists = await this.usersRepository.findByEmail(data.email);
 
     if (alreadyExists) {
-      throw new EmailAlreadyInUseError(createUserDto.email);
+      throw new EmailAlreadyInUseError(data.email);
     }
 
-    const hashedPassword = await this.hashGateway.hash(createUserDto.password);
+    const hashedPassword = await this.hashGateway.hash(data.password);
 
     const user = await this.usersRepository.create({
-      ...createUserDto,
+      ...data,
       password: hashedPassword
     });
 
