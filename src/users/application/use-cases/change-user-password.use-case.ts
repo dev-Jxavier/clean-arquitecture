@@ -3,18 +3,18 @@ import { HashGateway } from "../../../shared/application/gateways/hash.gateway.j
 import { UserNotFoundError } from "../errors/user-not-found.error.js";
 import { UsersRepository } from "../repositories/users.repository.js";
 
-export type UpdatePasswordUserInput = {
+export type ChangeUserPasswordInput = {
   newPassword: string;
 };
 
 @Injectable()
-export class UpdatePasswordUserUseCase {
+export class ChangeUserPasswordUseCase {
   constructor(
     private readonly usersRepository: UsersRepository,
     private readonly hashGateway: HashGateway
   ) { }
 
-  async execute(id: string, { newPassword }: UpdatePasswordUserInput): Promise<void> {
+  async execute(id: string, { newPassword }: ChangeUserPasswordInput): Promise<void> {
     const user = await this.usersRepository.findById(id);
     
     if (!user) {

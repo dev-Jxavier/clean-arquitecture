@@ -5,7 +5,7 @@ import { User } from "../../domain/user.entity.js";
 export type FindAllUsersOutput = Omit<User, "password">[];
 
 @Injectable()
-export class FindAllUserUseCase {
+export class FindAllUsersUseCase {
   constructor(
     private readonly usersRepository: UsersRepository
   ) { }

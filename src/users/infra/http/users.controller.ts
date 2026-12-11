@@ -3,20 +3,20 @@ import { CreateUserDto } from './dto/create-user.dto.js';
 import { UpdateUserDto } from './dto/update-user.dto.js';
 import { CreateUserUseCase } from '../../application/use-cases/create-user.use-case.js';
 import { DeleteUserUseCase } from '../../application/use-cases/delete-user.use-case.js';
-import { FindAllUserUseCase } from '../../application/use-cases/find-all-user.use-case.js';
+import { FindAllUsersUseCase } from '../../application/use-cases/find-all-users.use-case.js';
 import { UpdateUserUseCase } from '../../application/use-cases/update-user.use-case.js';
 import { FindOneUserUseCase } from '../../application/use-cases/find-one-user.use-case.js';
-import { UpdatePasswordUserUseCase } from '../../application/use-cases/update-password-user.use-case.js';
-import { NewPasswordUserDto } from './dto/new-password-user.dto.js';
+import { ChangeUserPasswordUseCase } from '../../application/use-cases/change-user-password.use-case.js';
+import { ChangeUserPasswordDto } from './dto/change-user-password.dto.js';
 
 @Controller('users')
 export class UsersController {
   constructor(
     private readonly createUserUseCase: CreateUserUseCase,
-    private readonly findAllUserUseCase: FindAllUserUseCase,
+    private readonly findAllUsersUseCase: FindAllUsersUseCase,
     private readonly findOneUserUseCase: FindOneUserUseCase,
     private readonly updateUserUseCase: UpdateUserUseCase,
-    private readonly updatePasswordUserUseCase: UpdatePasswordUserUseCase,
+    private readonly changeUserPasswordUseCase: ChangeUserPasswordUseCase,
     private readonly deleteUserUseCase: DeleteUserUseCase
   ) {}
 
@@ -27,7 +27,7 @@ export class UsersController {
 
   @Get()
   findAll() {
-    return this.findAllUserUseCase.execute();
+    return this.findAllUsersUseCase.execute();
   }
 
   @Get(':id')
@@ -41,8 +41,8 @@ export class UsersController {
   }
 
   @Patch(':id/password')
-  updatePassword(@Param('id') id: string, @Body() newPasswordDto: NewPasswordUserDto) {
-    return this.updatePasswordUserUseCase.execute(id, newPasswordDto);
+  changePassword(@Param('id') id: string, @Body() changeUserPasswordDto: ChangeUserPasswordDto) {
+    return this.changeUserPasswordUseCase.execute(id, changeUserPasswordDto);
   }
 
   @Delete(':id')

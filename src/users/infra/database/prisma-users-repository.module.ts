@@ -1,5 +1,5 @@
 import { Module } from "@nestjs/common";
-import { PrismaUsersRepository } from "./prismaUser.repository.js";
+import { PrismaUsersRepository } from "./prisma-users.repository.js";
 import { UsersRepository } from "../../application/repositories/users.repository.js";
 
 @Module({
