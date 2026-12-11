@@ -1,8 +1,11 @@
 import { Injectable } from "@nestjs/common";
-import { CreateUserDto } from "../dto/create-user.dto.js";
 import { UsersRepository } from "../repositories/users.repository.js";
 import { HashGateway } from "../../shared/application/gateways/hash.gateway.js";
 import { EmailAlreadyInUseError } from "../../shared/application/errors/email-already-in-use.error.js";
+import { User } from "../entities/user.entity.js";
+
+export type CreateUserInput = Omit<User, 'id'>;
+export type CreateUserOutput = Omit<User, 'password'>;
 
 @Injectable()
 export class UsersCreateService {
@@ -11,7 +14,7 @@ export class UsersCreateService {
     private readonly hashGateway: HashGateway
   ) { }
   
-  async create(createUserDto: CreateUserDto) {
+  async create(createUserDto: CreateUserInput): Promise<CreateUserOutput> {
     const alreadyExists = await this.usersRepository.findByEmail(createUserDto.email);
 
     if (alreadyExists) {
