@@ -1,7 +1,8 @@
+import { Injectable } from "@nestjs/common";
 import { HashGateway } from "../../application/gateways/hash.gateway.js";
 import { PasswordHasher } from '@nestjs/authentication';
 
-
+@Injectable()
 export class AuthenticationHashGateway implements HashGateway {
   constructor(private readonly passwordHasher: PasswordHasher) {}
 
