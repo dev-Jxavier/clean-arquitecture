@@ -8,15 +8,15 @@ export class PrismaUsersRepository implements UsersRepository {
         throw new Error("Method not implemented.");
     }
 
-    findAll(): Promise<Omit<User, "password">[]> {
+    findAll(): Promise<User[]> {
         throw new Error("Method not implemented.");
     }
 
-    findById(id: string): Promise<Omit<User, "password"> | null> {
+    findById(id: string): Promise<User | null> {
         throw new Error("Method not implemented.");
     }
 
-    findByEmail(email: string): Promise<Omit<User, "password"> | null> {
+    findByEmail(email: string): Promise<User | null> {
         throw new Error("Method not implemented.");
     }
 
