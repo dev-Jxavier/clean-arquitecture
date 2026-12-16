@@ -11,6 +11,10 @@ export class FindAllUsersUseCase {
   ) { }
 
   async execute(): Promise<FindAllUsersOutput> {
-    return this.usersRepository.findAll();
+    const users = await this.usersRepository.findAll();
+    return users.map((user) => {
+      const { password, ...userWithoutPassword } = user;
+      return userWithoutPassword;
+    });
   }
 }
