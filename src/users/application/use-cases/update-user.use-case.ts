@@ -19,7 +19,10 @@ export class UpdateUserUseCase {
       throw new UserNotFoundError;
     }
 
-    return this.usersRepository.update(id, {name: data.name ?? user.name, email: data.email ?? user.email});
+    return this.usersRepository.update(
+      id,
+      { name: data.name ?? user.name, email: data.email ?? user.email }
+    );
   }
 
 }
