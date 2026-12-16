@@ -26,20 +26,20 @@ describe('FindAllUsersUseCase', () => {
 
     it('should return all users', async () => {
         usersRepository.users.push(user1, user2);
-        const users = await findAllUsersUseCase.execute();
+        const output = await findAllUsersUseCase.execute();
 
-        expect(users).toHaveLength(2);
+        expect(output).toHaveLength(2);
     });
 
     it('should return an empty array if there are no users', async () => {
-        const users = await findAllUsersUseCase.execute();
-        expect(users).toEqual([]);
+        const output = await findAllUsersUseCase.execute();
+        expect(output).toEqual([]);
     });
 
     it('should return users without passwords', async () => {
         usersRepository.users.push(user1, user2);
-        const users = await findAllUsersUseCase.execute();
+        const output = await findAllUsersUseCase.execute();
 
-        expect(users).not.toHaveProperty('password');
+        expect(output).not.toHaveProperty('password');
     });
 });
