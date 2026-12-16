@@ -40,6 +40,6 @@ describe('FindAllUsersUseCase', () => {
         usersRepository.users.push(user1, user2);
         const output = await findAllUsersUseCase.execute();
 
-        expect(output).not.toHaveProperty('password');
+        output.forEach((user) => expect(user).not.toHaveProperty('password'));
     });
 });
